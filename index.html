@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>For You ??</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(120deg, #ff9a9e, #fad0c4);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+        }
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 400px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            animation: fadeIn 1.5s ease;
+        }
+        h1 {
+            color: #ff5e78;
+        }
+        p {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        .heart {
+            font-size: 40px;
+            animation: beat 1s infinite;
+        }
+        footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #888;
+        }
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="heart">??</div>
+        <h1>Hai, Sayang</h1>
+        <p>
+            Aku bikin ini khusus buat kamu.<br><br>
+            Mungkin sederhana, tapi semua ini tulus dari hati aku.
+            Terima kasih sudah jadi alasan aku senyum setiap hari.
+            Semoga kamu selalu bahagia, ya.
+        </p>
+        <p><b>I love you.</b></p>
+        <footer>
+            — Dari aku yang selalu mikirin kamu
+        </footer>
+    </div>
+</body>
+</html>
