@@ -60,6 +60,25 @@
   video.main-video { width:100%; border-radius:18px; background:#000; aspect-ratio:9/16; object-fit:cover; }
   .skip { background:none; border:none; color:#e07a8a; font-size:14px; text-decoration:underline; box-shadow:none; }
   #songFrame { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; border:0; }
+  .closing-box {
+    position:relative; overflow:hidden; text-align:left;
+    border:1px solid rgba(255,255,255,.65); border-radius:20px;
+    padding:26px 22px; margin:18px 0; color:#fff;
+    box-shadow:0 18px 38px rgba(120,20,55,.28);
+    background:#3a1020;
+  }
+  .closing-bg {
+    position:absolute; inset:0; width:100%; height:100%;
+    object-fit:cover; object-position:center;
+    filter:brightness(.58) saturate(1.05);
+  }
+  .closing-overlay {
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(45,5,25,.38), rgba(45,5,25,.62) 55%, rgba(35,0,18,.78));
+  }
+  .closing-content { position:relative; z-index:1; text-shadow:0 2px 10px rgba(0,0,0,.85), 0 1px 3px rgba(0,0,0,.95); }
+  .closing-content h2 { color:#ffd7df; text-align:center; text-shadow:0 2px 12px rgba(0,0,0,.9); }
+  .closing-content p { font-weight:550; }
   .confetti { position:fixed; top:-10px; pointer-events:none; animation: fall linear forwards; z-index:5; }
   @keyframes fall { to { transform: translateY(110vh) rotate(540deg); opacity:.2; } }
 </style>
@@ -104,12 +123,16 @@
     <h1 id="endTitle"></h1>
     <div class="score" id="scoreText"></div>
     <p id="endMessage"></p>
-    <div style="text-align:left; background:#fff7f8; border:1px solid #ffd3da; border-radius:16px; padding:20px; margin:18px 0;">
-      <h2 style="text-align:center;">Tentang Cantik</h2>
-      <p><i>“To be beautiful means to be yourself. You don’t need to be accepted by others. You need to accept yourself.”</i></p>
-      <p>Ndut, kamu itu cantik. Cantikmu nggak butuh pengakuan dari orang lain, karena kamu memang sudah cantik sejak awal, dengan caramu sendiri.</p>
-      <p>Yang kamu butuhkan cuma satu: percaya sama dirimu sendiri. Karena cantik itu milikmu, dan kamu yang paling berhak mengakuinya.</p>
-      <p>Jadi jangan pernah ragu ya. Di mataku, kamu selalu cantik, apa adanya.</p>
+    <div class="closing-box">
+      <video class="closing-bg" id="endingBg" src="ending-bg.mp4" poster="ending-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      <div class="closing-overlay"></div>
+      <div class="closing-content">
+        <h2>Tentang Cantik</h2>
+        <p><i>“To be beautiful means to be yourself. You don’t need to be accepted by others. You need to accept yourself.”</i></p>
+        <p>Ndut, kamu itu cantik. Cantikmu nggak butuh pengakuan dari orang lain, karena kamu memang sudah cantik sejak awal, dengan caramu sendiri.</p>
+        <p>Yang kamu butuhkan cuma satu: percaya sama dirimu sendiri. Karena cantik itu milikmu, dan kamu yang paling berhak mengakuinya.</p>
+        <p>Jadi jangan pernah ragu ya. Di mataku, kamu selalu cantik, apa adanya.</p>
+      </div>
     </div>
     <p><b>I love you, Ndut.</b></p>
     <button class="primary" onclick="location.reload()">Main lagi 🔁</button>
@@ -240,6 +263,8 @@
   function showEnding() {
     document.getElementById('quiz').classList.add('hidden');
     document.getElementById('ending').classList.remove('hidden');
+    const endingBg = document.getElementById('endingBg');
+    if (endingBg) endingBg.play().catch(() => {});
     document.getElementById('scoreText').textContent = score + ' / ' + questions.length;
     const title = document.getElementById('endTitle');
     const msg = document.getElementById('endMessage');
