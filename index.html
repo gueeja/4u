@@ -174,7 +174,7 @@
     document.getElementById('intro').classList.add('hidden');
     document.getElementById('videoSection').classList.remove('hidden');
     const song = document.getElementById('songFrame');
-    song.src = 'https://www.youtube-nocookie.com/embed/JjFeJ608VKc?autoplay=1&rel=0';
+    song.src = 'https://www.youtube-nocookie.com/embed/JjFeJ608VKc?autoplay=1&rel=0&start=214';
     const video = document.getElementById('mainVideo');
     video.play().catch(() => { video.controls = true; });
     video.onended = startQuiz;
