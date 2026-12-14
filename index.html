@@ -1,68 +1,273 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <title>For You ??</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: 'Segoe UI', sans-serif;
-            background: linear-gradient(120deg, #ff9a9e, #fad0c4);
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: #333;
-        }
-        .card {
-            background: white;
-            padding: 40px;
-            border-radius: 20px;
-            text-align: center;
-            max-width: 400px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-            animation: fadeIn 1.5s ease;
-        }
-        h1 {
-            color: #ff5e78;
-        }
-        p {
-            font-size: 16px;
-            line-height: 1.7;
-        }
-        .heart {
-            font-size: 40px;
-            animation: beat 1s infinite;
-        }
-        footer {
-            margin-top: 20px;
-            font-size: 12px;
-            color: #888;
-        }
-        @keyframes beat {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.2); }
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You, Ndut ❤️</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; min-height: 100vh;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fecfef 55%, #fad0c4);
+    display: flex; justify-content: center; align-items: center;
+    color: #333; overflow-x: hidden; padding: 20px;
+  }
+  .heart-bg { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  .heart-bg span {
+    position: absolute; bottom: -40px; opacity: .35;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    to { transform: translateY(-110vh) rotate(40deg); }
+  }
+  .card {
+    position: relative; background: rgba(255,255,255,.95);
+    padding: 36px 28px; border-radius: 24px; text-align: center;
+    width: 100%; max-width: 430px;
+    box-shadow: 0 24px 50px rgba(214,51,92,.25);
+    animation: fadeIn .8s ease;
+  }
+  @keyframes fadeIn { from { opacity:0; transform: translateY(24px);} to {opacity:1; transform:none;} }
+  .heart { font-size: 46px; display:inline-block; animation: beat 1s infinite; }
+  @keyframes beat { 0%,100%{transform:scale(1)} 50%{transform:scale(1.18)} }
+  h1 { color:#ff5e78; margin: 10px 0 6px; font-size: 30px; }
+  h2 { color:#ff5e78; margin: 8px 0 14px; font-size: 23px; line-height:1.35; }
+  p { font-size:16px; line-height:1.7; }
+  .progress { height: 8px; background:#ffe3e8; border-radius:99px; overflow:hidden; margin: 6px 0 18px; }
+  .progress div { height:100%; width:0; background:linear-gradient(90deg,#ff5e78,#ff9a9e); border-radius:99px; transition:width .5s ease; }
+  .step { font-size:12px; color:#e07a8a; letter-spacing:.12em; text-transform:uppercase; font-weight:700; }
+  button {
+    display:block; width:100%; margin:10px 0; padding:14px 16px;
+    border:2px solid #ffd3da; border-radius:16px; background:#fff7f8;
+    font-size:16px; font-family:inherit; color:#333; cursor:pointer;
+    transition: all .2s ease;
+  }
+  button:hover, button:active { border-color:#ff5e78; background:#ffeef1; transform:translateY(-1px); }
+  button.correct { background:#e6f9ec; border-color:#3fbf72; }
+  button.wrong { background:#ffe9e9; border-color:#ff6b6b; animation: shake .4s; }
+  button:disabled { cursor:default; opacity:.85; }
+  @keyframes shake { 0%,100%{transform:none} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+  .primary {
+    background:linear-gradient(90deg,#ff5e78,#ff8fa3); color:#fff; border:none;
+    font-weight:700; box-shadow:0 10px 24px rgba(255,94,120,.35);
+  }
+  .primary:hover { background:linear-gradient(90deg,#ff4a68,#ff7d95); }
+  .feedback { min-height: 54px; font-size:15px; line-height:1.6; color:#b03050; margin-top:12px; }
+  .score { font-size:44px; font-weight:800; color:#ff5e78; margin:6px 0; }
+  footer { margin-top:18px; font-size:12px; color:#999; }
+  .hidden { display:none; }
+  video.main-video { width:100%; border-radius:18px; background:#000; aspect-ratio:9/16; object-fit:cover; }
+  .skip { background:none; border:none; color:#e07a8a; font-size:14px; text-decoration:underline; box-shadow:none; }
+  #songFrame { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; border:0; }
+  .confetti { position:fixed; top:-10px; pointer-events:none; animation: fall linear forwards; z-index:5; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(540deg); opacity:.2; } }
+</style>
 </head>
 <body>
-    <div class="card">
-        <div class="heart">??</div>
-        <h1>Hai, Sayang</h1>
-        <p>
-            Aku bikin ini khusus buat kamu.<br><br>
-            Mungkin sederhana, tapi semua ini tulus dari hati aku.
-            Terima kasih sudah jadi alasan aku senyum setiap hari.
-            Semoga kamu selalu bahagia, ya.
-        </p>
-        <p><b>I love you.</b></p>
-        <footer>
-            � Dari aku yang selalu mikirin kamu
-        </footer>
+<div class="heart-bg" id="heartBg"></div>
+
+<div class="card">
+  <!-- INTRO -->
+  <section id="intro">
+    <div class="heart">❤️</div>
+    <h1>Hai, Ndut</h1>
+    <p>Aku bikin kuis kecil buat kamu,<br><b>Rizqka Mahesa Putri Irfantri</b>.</p>
+    <p>Sebelum kuisnya mulai, tonton video ini dulu ya. Seberapa kenal kamu sama <i>kita</i>? Jawab jujur, jangan nyontek hati aku.</p>
+    <button class="primary" onclick="playVideo()">Putar videonya dulu ▶️</button>
+    <footer>— dari Jaja, yang selalu mikirin kamu</footer>
+  </section>
+
+  <!-- VIDEO -->
+  <section id="videoSection" class="hidden">
+    <div class="step">Buat Ndut ❤️</div>
+    <h2>Tonton sampai habis ya</h2>
+    <video class="main-video" id="mainVideo" src="video.mp4" poster="poster.jpg" playsinline muted preload="auto"></video>
+    <p style="font-size:13px;color:#999;">🎵 Banda Neira — Sampai Jadi Debu</p>
+    <button class="skip" onclick="startQuiz()">Lewati video ➜</button>
+  </section>
+  <iframe id="songFrame" title="Banda Neira - Sampai Jadi Debu" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="hidden">
+    <div class="step" id="stepLabel"></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <h2 id="question"></h2>
+    <div id="options"></div>
+    <div class="feedback" id="feedback"></div>
+    <button class="primary hidden" id="nextBtn" onclick="nextQuestion()">Lanjut ➜</button>
+  </section>
+
+  <!-- ENDING -->
+  <section id="ending" class="hidden">
+    <div class="heart">💖</div>
+    <h1 id="endTitle"></h1>
+    <div class="score" id="scoreText"></div>
+    <p id="endMessage"></p>
+    <div style="text-align:left; background:#fff7f8; border:1px solid #ffd3da; border-radius:16px; padding:20px; margin:18px 0;">
+      <h2 style="text-align:center;">Tentang Cantik</h2>
+      <p><i>“To be beautiful means to be yourself. You don’t need to be accepted by others. You need to accept yourself.”</i></p>
+      <p>Ndut, kamu itu cantik. Cantikmu nggak butuh pengakuan dari orang lain, karena kamu memang sudah cantik sejak awal, dengan caramu sendiri.</p>
+      <p>Yang kamu butuhkan cuma satu: percaya sama dirimu sendiri. Karena cantik itu milikmu, dan kamu yang paling berhak mengakuinya.</p>
+      <p>Jadi jangan pernah ragu ya. Di mataku, kamu selalu cantik, apa adanya.</p>
     </div>
+    <p><b>I love you, Ndut.</b></p>
+    <button class="primary" onclick="location.reload()">Main lagi 🔁</button>
+    <footer>— dari Jaja, yang selalu mikirin kamu</footer>
+  </section>
+</div>
+
+<script>
+  // hati melayang di background
+  const bg = document.getElementById('heartBg');
+  for (let i = 0; i < 18; i++) {
+    const s = document.createElement('span');
+    s.textContent = ['❤️','💗','💕','🩷'][i % 4];
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.fontSize = (14 + Math.random() * 22) + 'px';
+    s.style.animationDuration = (7 + Math.random() * 8) + 's';
+    s.style.animationDelay = (-Math.random() * 10) + 's';
+    bg.appendChild(s);
+  }
+
+  const questions = [
+    {
+      q: 'Pertama kali kita ketemu di mana?',
+      options: ['Instagram', 'Telegram', 'WhatsApp', 'Di mimpi'],
+      answer: 1,
+      right: 'Betul! Di Telegram. Tanggalnya? Itu rahasia... yang bikin kuis ini juga lupa. 😭',
+      wrong: 'Salah, Ndut. Masa lupa? Di Telegram tauu. 🥺'
+    },
+    {
+      q: 'Makanan favorit kita berdua apa?',
+      options: ['Sushi', 'Pizza', 'Mie ayam', 'Salad'],
+      answer: 2,
+      right: 'Mie ayam! Kapan-kapan kita makan lagi ya. 🍜',
+      wrong: 'Bukan itu. Jawabannya mie ayam, favorit kita. 🍜'
+    },
+    {
+      q: 'Momen paling berkesan buat kita apa?',
+      options: ['Ke Bandung', 'Ke bulan', 'Naik gunung', 'Tidur seharian'],
+      answer: 0,
+      right: 'Ke Bandung! Salah satu hari terbaik aku. 🥰',
+      wrong: 'Salah. Yang paling berkesan itu waktu ke Bandung. 🥺'
+    },
+    {
+      q: 'Lagu apa yang selalu ngingetin aku sama kamu?',
+      options: ['Lagu rock', 'Lagu Minang', 'Lagu pengantar tidur', 'Lagu dangdut koplo'],
+      answer: 1,
+      right: 'Lagu Minang. Jangan tanya kenapa, pokoknya kamu. 🗿❤️',
+      wrong: 'Bukan. Lagu Minang, Ndut. Iya, serius. 🗿'
+    },
+    {
+      q: 'Panggilan sayangku buat kamu apa?',
+      options: ['Sayang', 'Jaja', 'Ndut', 'Ketua'],
+      answer: 2,
+      right: 'Ndut! Panggilan paling gemas sedunia. 💗',
+      wrong: 'Salah. Ndut, dong. Masa lupa panggilan sendiri. 😭'
+    }
+  ];
+
+  let current = 0, score = 0, answered = false;
+
+  function playVideo() {
+    document.getElementById('intro').classList.add('hidden');
+    document.getElementById('videoSection').classList.remove('hidden');
+    const song = document.getElementById('songFrame');
+    song.src = 'https://www.youtube-nocookie.com/embed/JjFeJ608VKc?autoplay=1&rel=0';
+    const video = document.getElementById('mainVideo');
+    video.play().catch(() => { video.controls = true; });
+    video.onended = startQuiz;
+  }
+
+  function startQuiz() {
+    const video = document.getElementById('mainVideo');
+    if (video) video.pause();
+    document.getElementById('intro').classList.add('hidden');
+    document.getElementById('videoSection').classList.add('hidden');
+    document.getElementById('quiz').classList.remove('hidden');
+    showQuestion();
+  }
+
+  function showQuestion() {
+    answered = false;
+    const item = questions[current];
+    document.getElementById('stepLabel').textContent =
+      'Pertanyaan ' + (current + 1) + ' dari ' + questions.length;
+    document.getElementById('progressBar').style.width =
+      (current / questions.length * 100) + '%';
+    document.getElementById('question').textContent = item.q;
+    document.getElementById('feedback').textContent = '';
+    document.getElementById('nextBtn').classList.add('hidden');
+    const box = document.getElementById('options');
+    box.innerHTML = '';
+    item.options.forEach((opt, i) => {
+      const b = document.createElement('button');
+      b.textContent = opt;
+      b.onclick = () => pick(i, b);
+      box.appendChild(b);
+    });
+  }
+
+  function pick(i, btn) {
+    if (answered) return;
+    answered = true;
+    const item = questions[current];
+    const buttons = document.querySelectorAll('#options button');
+    buttons.forEach(b => b.disabled = true);
+    buttons[item.answer].classList.add('correct');
+    if (i === item.answer) {
+      score++;
+      document.getElementById('feedback').textContent = item.right;
+      burstHearts(8);
+    } else {
+      btn.classList.add('wrong');
+      document.getElementById('feedback').textContent = item.wrong;
+    }
+    document.getElementById('progressBar').style.width =
+      ((current + 1) / questions.length * 100) + '%';
+    const next = document.getElementById('nextBtn');
+    next.textContent = current === questions.length - 1 ? 'Lihat hasilnya 💖' : 'Lanjut ➜';
+    next.classList.remove('hidden');
+  }
+
+  function nextQuestion() {
+    current++;
+    if (current < questions.length) showQuestion();
+    else showEnding();
+  }
+
+  function showEnding() {
+    document.getElementById('quiz').classList.add('hidden');
+    document.getElementById('ending').classList.remove('hidden');
+    document.getElementById('scoreText').textContent = score + ' / ' + questions.length;
+    const title = document.getElementById('endTitle');
+    const msg = document.getElementById('endMessage');
+    if (score === questions.length) {
+      title.textContent = 'Sempurna, Ndut! 🏆';
+      msg.innerHTML = 'Kamu kenal kita luar dalam. Makasih ya, udah jadi alasan aku senyum setiap hari. Tanggal jadian boleh aku lupa, tapi sayangku ke kamu nggak pernah lupa.';
+    } else if (score >= 3) {
+      title.textContent = 'Hebat, Ndut! 💗';
+      msg.innerHTML = 'Hampir sempurna. Makasih ya, udah jadi alasan aku senyum setiap hari. Tanggal jadian boleh aku lupa, tapi sayangku ke kamu nggak pernah lupa.';
+    } else {
+      title.textContent = 'Yah, Ndut... 😭';
+      msg.innerHTML = 'Nggak apa-apa, kita bikin kenangan baru aja biar kamu hafal. Makasih ya, udah jadi alasan aku senyum setiap hari.';
+    }
+    burstHearts(40);
+  }
+
+  function burstHearts(n) {
+    for (let i = 0; i < n; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      c.textContent = ['❤️','💖','💗','✨','🎉'][i % 5];
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.fontSize = (16 + Math.random() * 20) + 'px';
+      c.style.animationDuration = (2 + Math.random() * 2) + 's';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 4500);
+    }
+  }
+</script>
 </body>
 </html>
