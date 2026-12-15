@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Radio Kecil Kita 📻</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Gaegu:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html { scroll-behavior:smooth; }
@@ -156,15 +158,43 @@
   .envelope.open .seal { opacity:0; }
   .hold-label { margin-top:20px; font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:#b08a7d; font-weight:700; min-height:16px; }
   .hold-sub { font-family:Georgia,serif; font-style:italic; color:#8a5a63; font-size:14.5px; min-height:22px; margin-top:6px; }
-  /* surat */
+  /* surat: kertas notebook pink aesthetic */
   .letter-card {
-    max-width:430px; margin:34px auto 0; background:#fffdf8; border:1px solid #ecdcc9; border-radius:22px;
-    padding:34px 28px; box-shadow:0 26px 54px rgba(160,110,90,.22); text-align:left;
-    animation:fadeUp 1s ease both;
+    position:relative; max-width:460px; margin:34px auto 0; text-align:left;
+    background:
+      repeating-linear-gradient(#ffeef4 0 31px, #f3c3d4 31px 32px);
+    border:2px solid #f0b9cd; border-radius:14px;
+    padding:30px 26px 34px; box-shadow:0 26px 54px rgba(200,110,140,.28);
+    animation:fadeUp 1s ease both; overflow:hidden;
   }
-  .letter-card .label { text-align:center; display:block; }
-  .letter-card p { font-family:Georgia,serif; font-size:18.5px; line-height:1.85; color:#54303c; margin:20px 0 0; }
-  .letter-card .sign { font-family:'Segoe Script','Comic Sans MS',cursive; color:#c2556e; font-size:19px; text-align:right; margin-top:26px; }
+  .letter-card::before {
+    content:''; position:absolute; top:0; bottom:0; left:34px; width:2px;
+    background:rgba(240,140,170,.45);
+  }
+  .letter-title {
+    font-family:'Gaegu',cursive; font-weight:700; color:#c2437e;
+    font-size:clamp(38px,11vw,54px); line-height:1.02; margin:2px 0 6px 22px;
+    transform:rotate(-1.2deg); letter-spacing:.01em;
+  }
+  .letter-title .doodle { font-size:.62em; vertical-align:top; }
+  .letter-card .label { display:block; margin-left:22px; color:#d1789c; }
+  .letter-card p {
+    font-family:'Patrick Hand',cursive; font-size:17.5px; line-height:32px;
+    color:#4c3a5e; margin:0 0 0 22px;
+  }
+  .letter-card .hl { background:linear-gradient(transparent 55%, #ffd6e7 55%); padding:0 3px; border-radius:3px; }
+  .letter-card .hl2 { background:linear-gradient(transparent 55%, #cdeffd 55%); padding:0 3px; border-radius:3px; }
+  .letter-card .quote { text-align:center; margin-left:0; color:#8a4a72; }
+  .letter-photo {
+    float:left; width:42%; max-width:180px; margin:8px 16px 6px 14px;
+    transform:rotate(-3deg); border:6px solid #fff; border-radius:8px;
+    box-shadow:0 12px 26px rgba(160,80,110,.35); shape-outside:margin-box;
+  }
+  .letter-card .sign {
+    font-family:'Caveat',cursive; font-weight:700; color:#c2437e;
+    font-size:27px; text-align:right; margin-top:14px; transform:rotate(-1.5deg);
+  }
+  .letter-star { position:absolute; color:#5b8def; font-size:26px; transform:rotate(14deg); }
   .wa-btn {
     display:inline-block; margin-top:28px; padding:15px 30px; border-radius:99px; text-decoration:none;
     background:linear-gradient(90deg,#25d366,#1eb856); color:#fff; font-weight:800; font-size:15.5px;
@@ -296,12 +326,25 @@
     <div class="hold-sub" id="holdSub"></div>
 
     <div class="letter-card hidden" id="letterCard">
-      <span class="label">15.12 · Frekuensi Kita</span>
-      <p>ndut, tanggal jadian kita boleh aku lupa.<br>
-      tapi hari-hari sama kamu nggak pernah aku lupa.<br>
-      besok cerita lagi ya. aku dengerin dari awal.</p>
-      <p>dan soal cantik — kamu nggak butuh pengakuan siapa-siapa. di mataku, kamu selalu cantik, apa adanya.</p>
-      <div class="sign">yang selalu mikirin kamu,<br>– Jaja</div>
+      <span class="letter-star" style="top:118px;right:18px">★</span>
+      <span class="letter-star" style="top:210px;right:8px;font-size:18px;color:#e58bb0">✿</span>
+      <div class="letter-title">A NOT SO<br>LOVE LETTER <span class="doodle">♡☺</span></div>
+      <span class="label">15.12 · frekuensi kita · buat Ndut</span>
+      <p>Everything has a <span class="hl2">reason</span> for falling, and I have a reason for falling for you. Among <span class="hl">billions of people</span>, I fell for you.</p>
+      <p>Your smile melts my heart and completes my day. It's funny, because I had never felt this way before. I never felt butterflies until I met you — and I never knew you'd become this special to me.</p>
+      <p>You're stronger than me, Ndut. Even though I'm the man in this relationship, I admire your strength every single day.</p>
+      <img class="letter-photo" src="letter.jpg" alt="Jaja dan Ndut">
+      <p>I love you far more than these words can carry. My heart is so full of you, I can hardly call it mine anymore.</p>
+      <p>The moon in me finds the sky in you. With you, I feel complete — like every part of me finally found where it belongs.</p>
+      <p>I really want to dance with you and hug you till infinity.</p>
+      <p class="quote">"Life is yours, death is mine.<br>
+      Peace is yours, stress is mine.<br>
+      Happiness is yours, sorrow is mine.<br>
+      Everything is yours,<br>
+      but you are mine."</p>
+      <p>And once again — thank you for being born, and for letting me love you every single time.</p>
+      <p>p.s. tanggal jadian kita boleh aku lupa, tapi hari-hari sama kamu nggak pernah. besok cerita lagi ya, aku dengerin dari awal 📻</p>
+      <div class="sign">yang selalu mikirin kamu, – Jaja ♡</div>
     </div>
 
     <div class="hidden" id="waWrap">
