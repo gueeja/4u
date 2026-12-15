@@ -356,6 +356,16 @@
     const b = document.getElementById('musicToggle');
     b.classList.remove('hidden'); b.textContent = '🎵';
   }
+  // browser memblokir suara sebelum ada ketukan pertama,
+  // jadi musik dinyalakan pada sentuhan/ketikan pertama di mana pun
+  let musicStarted = false;
+  function musicFromStart() {
+    if (musicStarted) return;
+    musicStarted = true;
+    startMusic();
+  }
+  document.addEventListener('pointerdown', musicFromStart);
+  document.addEventListener('keydown', musicFromStart);
   function toggleMusic() {
     if (musicOn) {
       document.getElementById('songFrame').src = '';
@@ -371,7 +381,7 @@
     const val = document.getElementById('answer').value.trim().toLowerCase();
     if (val.includes('telegram')) {
       unlocked = true;
-      startMusic();
+      if (!musicOn) startMusic();
       document.getElementById('lockScreen').classList.add('hidden');
       const c = document.getElementById('confirmScreen');
       c.classList.remove('hidden');
