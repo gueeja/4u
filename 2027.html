@@ -122,7 +122,7 @@ setInterval(function(){burst(2)},2600);
 /* Musik: Sampai Jadi Debu — mulai saat interaksi pertama */
 var playing=false,started=false;
 function startMusic(){if(started)return;started=true;playing=true;
- document.getElementById('yt').innerHTML='<iframe width="1" height="1" src="https://www.youtube.com/embed/JjFeJ608VKc?autoplay=1&start=214&loop=1&playlist=JjFeJ608VKc" allow="autoplay" title="musik"></iframe>';
+ document.getElementById('yt').innerHTML='<iframe width="1" height="1" src="https://www.youtube.com/embed/da4Xw2Kr79w?autoplay=1&loop=1&playlist=da4Xw2Kr79w" allow="autoplay" title="musik"></iframe>';
  document.getElementById('musicBtn').textContent='🎵';}
 function firstTouch(e){if(e.target&&e.target.closest&&e.target.closest('#musicBtn'))return;startMusic();
  document.removeEventListener('pointerdown',firstTouch);document.removeEventListener('touchstart',firstTouch);document.removeEventListener('keydown',firstTouch);}
@@ -132,6 +132,6 @@ document.addEventListener('keydown',firstTouch);
 document.getElementById('musicBtn').onclick=function(e){e.stopPropagation();
  if(!started){startMusic();return;}
  playing=!playing;
- document.getElementById('yt').innerHTML=playing?'<iframe width="1" height="1" src="https://www.youtube.com/embed/JjFeJ608VKc?autoplay=1&start=214&loop=1&playlist=JjFeJ608VKc" allow="autoplay" title="musik"></iframe>':'';
+ document.getElementById('yt').innerHTML=playing?'<iframe width="1" height="1" src="https://www.youtube.com/embed/da4Xw2Kr79w?autoplay=1&loop=1&playlist=da4Xw2Kr79w" allow="autoplay" title="musik"></iframe>':'';
  this.textContent=playing?'🎵':'🔇';};
 </script></body></html>
